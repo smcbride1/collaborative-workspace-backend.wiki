@@ -9,7 +9,7 @@ Creates board based on provided params.
 | user_id | integer | ID of the user creating the board. |
 | name | string | Desired name of the board being created. |
 
-### Example Request
+### _Example Request_
 `var url = new URL(`localhost:3000/boards`)
 
 var params = {user_id: 1, name: <name>}
@@ -25,7 +25,7 @@ fetch(url)`
 | user_id | integer | User ID of the created board. |
 | name | string | Name of the created board. |
 
-### Example Response
+### _Example Response_
 `{"board_id": 1, "user_id": 1, "name": My Board"}`
 
 ***
