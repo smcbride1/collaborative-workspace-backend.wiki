@@ -5,6 +5,7 @@ This wiki provides documentation for the collaborative workspace API. The API us
 The API uses Rails' default session cookies to authenticate users, and all requests that require authentication must include these cookies. For JavaScript, the way to do this is by including `credentials: include` as a fetch request header.
 
 Example:
+
     fetch(`http://localhost:3000/boards`, {
         credentials: 'include',
         method: 'post',
