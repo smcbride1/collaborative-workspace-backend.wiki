@@ -18,6 +18,8 @@ url.search = new URLSearchParams(params).toString();
 
 fetch(url)`
 
+***
+
 ### Response Parameters
 | Parameter |   Type  | Description |
 | --- | --- | --- |
