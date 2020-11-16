@@ -6,21 +6,24 @@ Requires session cookie.
 
 ### URL
 `POST /boards`
-
-### Request Parameters
-| Parameter |   Type  | Description |
-| --- | --- | --- |
-| user_id | integer | ID of the user creating the board. |
-| name | string | Desired name of the board being created. |
+	
+### Request Form Data
+| Parameter |   Type  | Description | Requirement Type |
+| --- | --- | --- | --- |
+| user_id | integer | ID of the user creating the board. | Required |
+| name | string | Desired name of the board being created. | Required |
 
 ### _Example Request_
-`var url = new URL('localhost:3000/boards')
+    let formData = new FormData();
+	formData.append(board["user_id"], 1);
+	formData.append(board["name"], "My Board");
 
-var params = {board[user_id]: 1, board[name]: <name>}
-
-url.search = new URLSearchParams(params).toString();
-
-fetch(URL, {method: "POST", credentials: 'include'})`
+    fetch(`http://localhost:3000/boards`, {
+        credentials: 'include',
+        method: 'post',
+        body: formData
+    }).then(response => response.json())
+      .then(json => ...);
 
 ### Response Parameters
 | Parameter |   Type  | Description |
@@ -30,7 +33,9 @@ fetch(URL, {method: "POST", credentials: 'include'})`
 | name | string | Name of the created board. |
 
 ### _Example Response_
-`{"board_id": 1, "user_id": 1, "name": My Board"}`
+	{
+		"board_id": 1, "user_id": 1, "name": My Board"
+	}
 
 ***
 
@@ -44,18 +49,20 @@ Requires session cookie.
 `GET /boards`
 
 ### Request
-| Parameter |   Type  | Description |
-| --- | --- | --- |
-| user_id | integer | ID of the user that owns the boards. |
+| Parameter |   Type  | Description | Requirement Type |
+| --- | --- | --- | --- |
+| user_id | integer | ID of the user that owns the boards. | Required |
 
 ### _Example Request_
-`var url = new URL('localhost:3000/boards')
+    let formData = new FormData();
+	formData.append(board["user_id"], 1);
 
-var params = {user_id: 1}
-
-url.search = new URLSearchParams(params).toString();
-
-fetch(URL, method: "GET")`
+    fetch(`http://localhost:3000/boards`, {
+        credentials: 'include',
+        method: 'get',
+        body: formData
+    }).then(response => response.json())
+      .then(json => ...);
 
 ### Response
 | Parameter |   Type  | Description |
@@ -65,7 +72,18 @@ fetch(URL, method: "GET")`
 | name | string | Name of the requested board. |
 
 ### _Example Response_
-`[{"board_id": 1, "user_id": 1, "name": My Board"}, {"board_id": 2, "user_id": 1, "name": My Second Board"}]`
+	[
+		{
+			"board_id": 1,
+			"user_id": 1,
+			"name": My Board"
+		},
+		{
+			"board_id": 2,
+			"user_id": 1,
+			"name": My Second Board"
+		}
+	]
 
 ***
 
@@ -78,15 +96,15 @@ Requires session cookie.
 ### URL
 `GET /boards/:id`
 
-### Request
-| Parameter |   Type  | Description |
-| --- | --- | --- |
-| id | integer | ID of the user that owns the boards. |
+### Request Form Data
+None.
 
 ### _Example Request_
-`var url = new URL('localhost:3000/boards/1')
-
-fetch(URL, method: "GET")`
+    fetch(`http://localhost:3000/boards/1`, {
+        credentials: 'include',
+        method: 'get',
+    }).then(response => response.json())
+      .then(json => ...);
 
 ### Response
 | Parameter |   Type  | Description |
@@ -96,6 +114,77 @@ fetch(URL, method: "GET")`
 | name | string | Name of the requested board. |
 
 ### _Example Response_
-`[{"board_id": 1, "user_id": 1, "name": My Board"}, {"board_id": 2, "user_id": 1, "name": My Second Board"}]`
+	{
+		"board_id": 1,
+		"user_id": 1,
+		"name": My Board"
+	}
+
+***
+
+## Update Board
+Updates specific board.
+
+### Authentication
+Requires session cookie.
+
+### URL
+`PUT /boards/:id`
+
+### Request Form Data
+| Parameter |   Type  | Description | Requirement Type |
+| --- | --- | --- | --- |
+| user_id | integer | ID of the user that owns the board. | Optional |
+| name | string | Desired name of the board being updated. | Optional |
+
+### _Example Request_
+    let formData = new FormData();
+	formData.append(board["user_id"], 1);
+	formData.append(board["name"], "Updated Name");
+
+    fetch(`http://localhost:3000/boards`, {
+        credentials: 'include',
+        method: 'put',
+        body: formData
+    }).then(response => response.json())
+      .then(json => ...);
+
+### Response
+| Parameter |   Type  | Description |
+| --- | --- | --- |
+| board_id | integer | ID of the updated board. |
+| user_id | integer | User ID of the updated board. |
+| name | string | Name of the updated board. |
+
+### _Example Response_
+	{
+		"board_id": 1,
+		"user_id": 1,
+		"name": My Board"
+	}
+
+***
+
+## Destroy Board
+Destroys specific board.
+
+### Authentication
+Requires session cookie.
+
+### URL
+`DELETE /boards/:id`
+
+### Request Form Data
+None.
+
+### _Example Request_
+    fetch(`http://localhost:3000/boards`, {
+        credentials: 'include',
+        method: 'delete',
+    }).then(response => response.json())
+      .then(json => ...);
+
+### Response
+None.
 
 ***
