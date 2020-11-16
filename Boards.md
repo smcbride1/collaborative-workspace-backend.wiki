@@ -16,7 +16,7 @@ var params = {user_id: 1, name: <name>}
 
 url.search = new URLSearchParams(params).toString();
 
-fetch(url)`
+fetch(URL, method: "POST")`
 
 ### Response Parameters
 | Parameter |   Type  | Description |
@@ -35,14 +35,28 @@ Shows all boards belonging to a user.
 
 `GET /boards`
 
-Request
+### Request
 | Parameter |   Type  | Description |
 | --- | --- | --- |
 | user_id | integer | ID of the user that owns the boards. |
 
-Response
+### _Example Request_
+`var url = new URL(`localhost:3000/boards`)
+
+var params = {user_id: 1}
+
+url.search = new URLSearchParams(params).toString();
+
+fetch(URL, method: "GET")`
+
+### Response
 | Parameter |   Type  | Description |
 | --- | --- | --- |
-| board_id | integer | ID of the created board. |
-| user_id | integer | User ID of the created board. |
-| name | string | Name of the created board. |
+| board_id | integer | ID of the requested board. |
+| user_id | integer | User ID of the requested board. |
+| name | string | Name of the requested board. |
+
+### _Example Response_
+`[{"board_id": 1, "user_id": 1, "name": My Board"}, {"board_id": 2, "user_id": 1, "name": My Second Board"}]`
+
+***
