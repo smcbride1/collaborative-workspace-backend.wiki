@@ -57,9 +57,6 @@ fetch(URL, method: "GET")`
 | name | string | Name of the requested board. |
 
 ### _Example Response_
-`[
-    {"board_id": 1, "user_id": 1, "name": My Board"},
-    {"board_id": 2, "user_id": 1, "name": My Second Board"}
-]`
+`[{"board_id": 1, "user_id": 1, "name": My Board"}, {"board_id": 2, "user_id": 1, "name": My Second Board"}]`
 
 ***
