@@ -18,8 +18,6 @@ url.search = new URLSearchParams(params).toString();
 
 fetch(url)`
 
-***
-
 ### Response Parameters
 | Parameter |   Type  | Description |
 | --- | --- | --- |
@@ -29,6 +27,8 @@ fetch(url)`
 
 ### Example Response
 `{"board_id": 1, "user_id": 1, "name": My Board"}`
+
+***
 
 ## Index Boards
 Shows all boards belonging to a user.
