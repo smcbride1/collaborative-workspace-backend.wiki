@@ -60,7 +60,6 @@ fetch(URL, method: "GET")`
 `[
 
     {"board_id": 1, "user_id": 1, "name": My Board"},
-
     {"board_id": 2, "user_id": 1, "name": My Second Board"}
 
 ]`
