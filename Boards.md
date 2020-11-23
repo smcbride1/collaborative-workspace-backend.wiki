@@ -52,10 +52,7 @@ Requires session cookie.
 None.
 
 ### _Example Request_
-    let formData = new FormData();
-	formData.append(board["user_id"], 1);
-
-    fetch(`http://localhost:3000/boards`, {
+    fetch(`http://localhost:3000/boards/1`, {
         credentials: 'include',
         method: 'get',
         body: formData
@@ -140,7 +137,7 @@ Requires session cookie.
 	formData.append(board["user_id"], 1);
 	formData.append(board["name"], "Updated Name");
 
-    fetch(`http://localhost:3000/boards`, {
+    fetch(`http://localhost:3000/boards/1`, {
         credentials: 'include',
         method: 'put',
         body: formData
@@ -176,7 +173,7 @@ Requires session cookie.
 None.
 
 ### _Example Request_
-    fetch(`http://localhost:3000/boards`, {
+    fetch(`http://localhost:3000/boards/1`, {
         credentials: 'include',
         method: 'delete',
     }).then(response => response.json())
