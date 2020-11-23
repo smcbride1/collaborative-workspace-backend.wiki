@@ -34,7 +34,7 @@ Requires session cookie.
 
 ### _Example Response_
 	{
-		"board_id": 1, "user_id": 1, "name": My Board"
+		"board_id": 1, "user_id": 1, "name": "My Board"
 	}
 
 ***
@@ -76,12 +76,12 @@ Requires session cookie.
 		{
 			"board_id": 1,
 			"user_id": 1,
-			"name": My Board"
+			"name": "My Board"
 		},
 		{
 			"board_id": 2,
 			"user_id": 1,
-			"name": My Second Board"
+			"name": "My Second Board"
 		}
 	]
 
@@ -117,7 +117,7 @@ None.
 	{
 		"board_id": 1,
 		"user_id": 1,
-		"name": My Board"
+		"name": "My Board"
 	}
 
 ***
@@ -160,7 +160,7 @@ Requires session cookie.
 	{
 		"board_id": 1,
 		"user_id": 1,
-		"name": My Board"
+		"name": "My Board"
 	}
 
 ***
