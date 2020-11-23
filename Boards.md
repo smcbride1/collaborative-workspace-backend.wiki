@@ -46,13 +46,18 @@ Shows all boards belonging to a user.
 Requires session cookie.
 
 ### URL
-`GET /boards/:user_id`
+`GET /boards`
 
 ### Request Form Data
-None.
+| Parameter |   Type  | Description | Requirement Type |
+| --- | --- | --- | --- |
+| user_id | integer | ID of the user that owns the board. | Required |
 
 ### _Example Request_
-    fetch(`http://localhost:3000/boards/1`, {
+    let formData = new FormData();
+	formData.append(board["user_id"], 1);
+
+    fetch(`http://localhost:3000/boards`, {
         credentials: 'include',
         method: 'get',
         body: formData
