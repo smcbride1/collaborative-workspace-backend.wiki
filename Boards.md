@@ -48,6 +48,9 @@ Requires session cookie.
 ### URL
 `GET /boards/:user_id`
 
+### Request Form Data
+None.
+
 ### _Example Request_
     let formData = new FormData();
 	formData.append(board["user_id"], 1);
@@ -89,7 +92,7 @@ Shows specific board.
 Requires session cookie.
 
 ### URL
-`GET /boards/:id`
+`GET /boards/:board_id`
 
 ### Request Form Data
 None.
@@ -124,7 +127,7 @@ Updates specific board.
 Requires session cookie.
 
 ### URL
-`PUT /boards/:id`
+`PUT /boards/:board_id`
 
 ### Request Form Data
 | Parameter |   Type  | Description | Requirement Type |
@@ -167,7 +170,7 @@ Destroys specific board.
 Requires session cookie.
 
 ### URL
-`DELETE /boards/:id`
+`DELETE /boards/:board_id`
 
 ### Request Form Data
 None.
