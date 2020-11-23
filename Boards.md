@@ -46,12 +46,7 @@ Shows all boards belonging to a user.
 Requires session cookie.
 
 ### URL
-`GET /boards`
-
-### Request
-| Parameter |   Type  | Description | Requirement Type |
-| --- | --- | --- | --- |
-| user_id | integer | ID of the user that owns the boards. | Required |
+`GET /boards/:user_id`
 
 ### _Example Request_
     let formData = new FormData();
