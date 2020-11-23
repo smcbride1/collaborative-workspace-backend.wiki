@@ -30,8 +30,9 @@ Requires session cookie.
 ### Response Parameters
 | Parameter |   Type  | Description |
 | --- | --- | --- |
+| card_id | integer | ID of the card that was created. |
 | list_id | integer | ID of the list that owns the board. |
-| name | string | Desired name of the card being created. |
+| name | string | Name of the card. |
 | content | string | Content of the card. |
 
 ### _Example Response_
