@@ -10,15 +10,15 @@ Requires session cookie.
 ### Request Form Data
 | Parameter |   Type  | Description | Requirement Type |
 | --- | --- | --- | --- |
-| list_id | integer | ID of the list that owns the board. | Required |
+| list_id | integer | ID of the list that owns the card. | Required |
 | name | string | Desired name of the card being created. | Required |
 | content | string | Desired content of the card being created. | Optional |
 
 ### _Example Request_
     let formData = new FormData();
-	formData.append(board["list_id"], 1);
-	formData.append(board["name"], "My Card");
-	formData.append(board["content"], "My Content");
+	formData.append(card["list_id"], 1);
+	formData.append(card["name"], "My Card");
+	formData.append(card["content"], "My Content");
 
     fetch(`http://localhost:3000/cards`, {
         credentials: 'include',
@@ -31,7 +31,7 @@ Requires session cookie.
 | Parameter |   Type  | Description |
 | --- | --- | --- |
 | card_id | integer | ID of the card that was created. |
-| list_id | integer | ID of the list that owns the board. |
+| list_id | integer | ID of the list that owns the card. |
 | name | string | Name of the card. |
 | content | string | Content of the card. |
 
@@ -58,7 +58,7 @@ Requires session cookie.
 
 ### _Example Request_
     let formData = new FormData();
-	formData.append(board["list_id"], 1);
+	formData.append(card["list_id"], 1);
 
     fetch(`http://localhost:3000/cards`, {
         credentials: 'include',
@@ -71,7 +71,7 @@ Requires session cookie.
 | Parameter |   Type  | Description |
 | --- | --- | --- |
 | card_id | integer | ID of the requested card. |
-| list_id | integer | List ID of the requested board. |
+| list_id | integer | List ID of the requested card. |
 | name | string | Name of the requested card. |
 | content | string | Content of the requested card. |
 
@@ -116,7 +116,7 @@ None.
 | Parameter |   Type  | Description |
 | --- | --- | --- |
 | card_id | integer | ID of the requested card. |
-| list_id | integer | List ID of the requested board. |
+| list_id | integer | List ID of the requested card. |
 | name | string | Name of the requested card. |
 | content | string | Content of the requested card. |
 
@@ -148,9 +148,9 @@ Requires session cookie.
 
 ### _Example Request_
     let formData = new FormData();
-	formData.append(board["list_id"], 1);
-	formData.append(board["name"], "Updated Name");
-	formData.append(board["content"], "Updated Content");
+	formData.append(card["list_id"], 1);
+	formData.append(card["name"], "Updated Name");
+	formData.append(card["content"], "Updated Content");
 
     fetch(`http://localhost:3000/cards/1`, {
         credentials: 'include',
@@ -163,7 +163,7 @@ Requires session cookie.
 | Parameter |   Type  | Description |
 | --- | --- | --- |
 | card_id | integer | ID of the requested card. |
-| list_id | integer | List ID of the requested board. |
+| list_id | integer | List ID of the requested card. |
 | name | string | Name of the requested card. |
 | content | string | Content of the requested card. |
 
