@@ -37,7 +37,7 @@ Requires session cookie.
 
 ### _Example Response_
 	{
-		"card_id": 1, "list_id": 1, "name": "My Card, "content": "My Content"
+		"card_id": 1, "list_id": 1, "name": "My Card", "content": "My Content"
 	}
 
 ***
